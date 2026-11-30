@@ -1,26 +1,22 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  个人学术主页 · 范铭宇（朱红纸感版 · 含最新导航与照片卡）
-  基底：第一版 Working Paper 纸张风（米白底 + 朱红 + 衬线）
-  新增：最新导航体系（桌面左侧竖栏 + 移动底部栏 + 滚动高亮）
-        About 区证件照卡（透明底融合纸面）
-  修正：页脚署名 王毅乐 → 范铭宇
+  个人学术主页 · 范铭宇（科研版 · 朱红纸感）
+  基底：Working Paper 纸张风（米白底 + 朱红 + 衬线）
+  结构：主页 / 关于 / 研究方向 / 论文与预印本 / 科研项目 / 奖项与荣誉 / 近期焦点 / 联系
+  侧重：科研（论文 · 预印本 · 因果机器学习 · 深度学习）
   ============================================================
 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>范铭宇 — 计量经济学与因果建模 · 北京工商大学</title>
-<meta name="description" content="北京工商大学金融工程2028届本科生，聚焦计量经济学、因果识别与因果机器学习（DML）在经济金融领域的实证应用。">
+<title>范铭宇 — 因果推断 · 因果机器学习 · 深度学习 | 北京工商大学</title>
+<meta name="description" content="北京工商大学金融工程2028届本科生范铭宇，研究聚焦因果推断、因果机器学习与深度学习；已共同第一作者在MDPI《Economies》录用论文，并在Preprints.org发布多智能体量化投资预印本。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c13b24'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' fill='%23f4f5f2' text-anchor='middle'%3E%CE%B8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* ============================================================
-   设计令牌：Working Paper 纸张风
-   ============================================================ */
 :root{
   --paper:#f4f5f2;
   --paper-raised:#fbfbf8;
@@ -44,15 +40,9 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.75;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
+  background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
-/* 极淡的稿纸网格纹理，仅在纸面基底上 */
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:
@@ -64,18 +54,16 @@ body::before{
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 img,svg{display:block}
+img{max-width:100%;height:auto}
 
-/* ============================================================
-   最新导航体系：桌面左侧竖栏 / 移动底部栏（朱红 θ）
-   ============================================================ */
+/* ====================== 导航 ====================== */
 .rail{
   position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:120;
   display:none;flex-direction:column;border-left:1px solid var(--rule);
 }
 .rail-item{
   display:flex;align-items:center;gap:11px;padding:8px 16px;margin-left:-1px;
-  border-left:2px solid transparent;
-  font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.05em;
+  border-left:2px solid transparent;font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.05em;
   transition:color .2s ease,border-color .2s ease;
 }
 .rail-item .t{font-family:var(--serif);font-style:italic;font-weight:600;font-size:16px;color:var(--ink-faint);transition:color .2s ease}
@@ -83,22 +71,18 @@ img,svg{display:block}
 .rail-item.active{color:var(--ink);border-left-color:var(--vermilion)}
 .rail-item.active .t{color:var(--vermilion)}
 .mnav{
-  position:fixed;left:0;right:0;bottom:0;z-index:120;
-  display:flex;justify-content:space-around;align-items:stretch;
+  position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;justify-content:space-around;align-items:stretch;
   background:rgba(244,245,242,.95);border-top:1px solid var(--rule);
 }
 .mnav-item{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  flex:1;min-width:0;padding:8px 2px;color:var(--ink-faint);font-size:10.5px;
-  transition:color .2s ease;
+  flex:1;min-width:0;padding:8px 1px;color:var(--ink-faint);font-size:10px;transition:color .2s ease;
 }
-.mnav-item .t{font-family:var(--serif);font-style:italic;font-weight:600;font-size:17px;line-height:1}
+.mnav-item .t{font-family:var(--serif);font-style:italic;font-weight:600;font-size:16px;line-height:1}
 .mnav-item.active{color:var(--vermilion)}
 @media(min-width:960px){.rail{display:flex}.mnav{display:none}}
 
-/* ============================================================
-   通用章节骨架：左章节头，右正文
-   ============================================================ */
+/* ====================== 章节骨架 ====================== */
 section{position:relative;z-index:1}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
 .sec{padding:clamp(64px,9vw,110px) 0;border-top:1px solid var(--rule)}
@@ -109,14 +93,12 @@ section{position:relative;z-index:1}
 .sec-title{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.3;letter-spacing:.01em}
 .sec-title-en{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-top:10px;letter-spacing:.02em}
 @media(max-width:860px){.sec-grid{grid-template-columns:1fr;gap:26px}.sec-head{position:static}}
-/* 桌面端给左侧导航留出空间 */
 @media(min-width:960px){.wrap{padding-left:clamp(150px,17vw,204px)}}
 
-/* ============================================================
-   Hero
-   ============================================================ */
+/* ====================== Hero ====================== */
 .hero{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(48px,7vh,80px)}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,68px);align-items:center}
+.hero-grid>*{min-width:0}
 .hero-kicker{
   font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);
   display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin-bottom:30px;
@@ -124,21 +106,23 @@ section{position:relative;z-index:1}
 .hero-kicker .dot{color:var(--vermilion)}
 .hero-kicker .cn{font-family:var(--sans);color:var(--ink-faint)}
 .hero h1{
-  font-family:var(--serif);font-weight:600;
-  font-size:clamp(34px,5.1vw,58px);line-height:1.22;letter-spacing:.005em;
-  text-wrap:balance;margin-bottom:8px;
+  font-family:var(--serif);font-weight:600;font-size:clamp(31px,4.2vw,47px);
+  line-height:1.24;letter-spacing:.005em;text-wrap:balance;margin-bottom:8px;
 }
 .hero h1 .accent{color:var(--vermilion)}
 .hero-sub-en{
   font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,22px);
   color:var(--ink-soft);margin-bottom:26px;line-height:1.5;
 }
-.hero-lede{font-size:clamp(15.5px,1.5vw,17px);color:var(--ink-soft);max-width:34em;margin-bottom:36px}
+.hero-lede{font-size:clamp(15.5px,1.5vw,17px);color:var(--ink-soft);max-width:35em;margin-bottom:30px}
 .hero-lede strong{color:var(--ink);font-weight:500}
+.hero-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px;padding-top:22px;margin-bottom:32px;border-top:1px solid var(--rule)}
+.fact .n{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);font-weight:600;line-height:1.15;color:var(--ink)}
+.fact .n small{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-left:5px;font-weight:400}
+.fact .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-faint);margin-top:6px;text-transform:uppercase}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .btn{
-  display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;
   padding:13px 24px;border-radius:2px;transition:all .22s ease;
 }
 .btn-primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
@@ -151,15 +135,15 @@ section{position:relative;z-index:1}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.hero-figure{order:-1;max-width:520px}}
 
-/* Figure 1：识别策略图（DAG + DML 公式） */
+/* Figure 1 */
 .hero-figure{
   background:var(--paper-raised);border:1px solid var(--rule);
   box-shadow:0 1px 0 rgba(27,30,32,.04), 0 24px 48px -28px rgba(27,30,32,.22);
 }
 .fig-bar{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
 .fig-bar .tag{color:var(--vermilion)}
-.fig-svg{padding:20px 18px 8px}
-.fig-svg svg{width:100%;height:auto}
+.fig-svg{padding:20px 18px 8px;min-width:0}
+.fig-svg svg{width:100%;max-width:100%;height:auto}
 .dag-node{opacity:0;animation:nodeIn .5s ease forwards}
 .dag-node.n1{animation-delay:.85s}.dag-node.n2{animation-delay:.98s}.dag-node.n3{animation-delay:1.1s}
 .dag-node.nx{animation-delay:1.25s}
@@ -181,15 +165,10 @@ section{position:relative;z-index:1}
   .hero-note .pulse{animation:none}
 }
 
-/* ============================================================
-   方法关键词条带
-   ============================================================ */
+/* ====================== 方法条带 ====================== */
 .method-strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:rgba(251,251,248,.6)}
 .method-strip .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
-.method-cell{
-  padding:22px 18px;border-left:1px solid var(--rule);cursor:default;
-  transition:background .2s ease;
-}
+.method-cell{padding:22px 18px;border-left:1px solid var(--rule);cursor:default;transition:background .2s ease}
 .method-strip .wrap .method-cell:first-child{border-left:none}
 .method-cell:hover{background:var(--paper-raised)}
 .method-cell .abbr{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:7px}
@@ -199,9 +178,7 @@ section{position:relative;z-index:1}
 @media(max-width:860px){.method-strip .wrap{grid-template-columns:repeat(2,1fr)}.method-cell{border-bottom:1px solid var(--rule)}.method-strip .wrap .method-cell:nth-child(odd){border-left:none}.method-strip .wrap .method-cell:nth-child(5){grid-column:1/-1;border-left:none}}
 @media(max-width:480px){.method-strip .wrap{grid-template-columns:1fr}.method-cell{border-left:none!important}}
 
-/* ============================================================
-   §1 About（含证件照卡）
-   ============================================================ */
+/* ====================== §1 About ====================== */
 .about-main{display:grid;grid-template-columns:minmax(180px,212px) 1fr;gap:clamp(28px,3.6vw,56px);align-items:start}
 .portrait-card{
   background:var(--paper-raised);border:1px solid var(--rule);align-self:start;width:100%;
@@ -217,30 +194,22 @@ section{position:relative;z-index:1}
 .about-body{font-size:clamp(15.5px,1.5vw,17px);line-height:1.95;color:#3a4045}
 .about-body p+p{margin-top:1.1em}
 .about-body strong{color:var(--ink);font-weight:600}
-.about-meta{
-  margin-top:38px;border-top:1px solid var(--rule);display:grid;
-  grid-template-columns:repeat(3,1fr);
-}
+.about-meta{margin-top:38px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(3,1fr)}
 .meta-cell{padding:20px 22px 4px 0;border-right:1px solid var(--rule)}
 .about-meta .meta-cell:last-child{border-right:none;padding-left:22px}
 .about-meta .meta-cell:nth-child(2){padding-left:22px}
 .meta-cell .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:7px}
 .meta-cell .v{font-family:var(--serif);font-size:16.5px;line-height:1.55}
 .meta-cell .v small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);margin-top:2px}
-@media(max-width:860px){
-  .about-main{grid-template-columns:1fr;gap:26px}
-  .portrait-card{max-width:236px;margin:0 auto}
-}
+@media(max-width:860px){.about-main{grid-template-columns:1fr;gap:26px}.portrait-card{max-width:236px;margin:0 auto}}
 @media(max-width:680px){.about-meta{grid-template-columns:1fr}.meta-cell{border-right:none!important;padding:16px 0 4px!important;border-bottom:1px solid var(--rule)}.about-meta .meta-cell:last-child{border-bottom:none}}
 
-/* ============================================================
-   §2 Research interests：编辑式条目
-   ============================================================ */
+/* ====================== §2 Research ====================== */
 .r-list{border-top:1px solid var(--ink)}
 .r-item{
   display:grid;grid-template-columns:64px 1fr auto;gap:clamp(16px,3vw,36px);
-  padding:clamp(26px,3.4vw,40px) 6px;border-bottom:1px solid var(--rule);
-  align-items:start;transition:padding-left .28s cubic-bezier(.22,1,.36,1);
+  padding:clamp(26px,3.4vw,40px) 6px;border-bottom:1px solid var(--rule);align-items:start;
+  transition:padding-left .28s cubic-bezier(.22,1,.36,1);
 }
 .r-item:hover{padding-left:18px}
 .r-item:hover .r-code{color:var(--vermilion);border-color:var(--vermilion)}
@@ -257,45 +226,67 @@ section{position:relative;z-index:1}
   font-family:var(--mono);font-size:11px;color:var(--ink-soft);
   border:1px solid var(--rule);padding:3px 10px;border-radius:2px;background:var(--paper-raised);
 }
-.r-tags span.status{color:var(--vermilion);border-color:var(--vermilion);background:rgba(193,59,36,.05)}
 .r-arrow{font-family:var(--serif);font-size:26px;color:var(--rule-strong);transition:color .2s ease,transform .25s ease;margin-top:2px}
 .r-item:hover .r-arrow{color:var(--vermilion);transform:translate(3px,-3px)}
 @media(max-width:720px){.r-item{grid-template-columns:48px 1fr}.r-arrow{display:none}}
 
-/* ============================================================
-   §3 Competencies
-   ============================================================ */
-.method-blocks{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:var(--paper-raised);margin-bottom:34px}
-.m-block{padding:26px 24px;border-left:1px solid var(--rule)}
-.method-blocks .m-block:first-child{border-left:none}
-.m-block .mk{font-family:var(--mono);font-size:11px;color:var(--vermilion);letter-spacing:.06em;margin-bottom:13px}
-.m-block h4{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:11px;line-height:1.45}
-.m-block p{font-size:13.5px;line-height:1.85;color:var(--ink-soft)}
-@media(max-width:860px){.method-blocks{grid-template-columns:1fr}.m-block{border-left:none;border-top:1px solid var(--rule)}.method-blocks .m-block:first-child{border-top:none}}
-.tool-table-wrap{border:1px solid var(--rule);background:var(--paper-raised)}
-.tool-table{width:100%;border-collapse:collapse;table-layout:fixed}
-.tool-table col.c1{width:24%}.tool-table col.c2{width:46%}.tool-table col.c3{width:30%}
-.tool-table th{
-  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-faint);font-weight:500;padding:13px 20px;border-bottom:1px solid var(--ink);
+/* ====================== §3 Publications ====================== */
+.pub-list{border-top:1px solid var(--ink)}
+.pub-item{
+  display:grid;grid-template-columns:1fr 132px;gap:clamp(14px,2.6vw,32px);
+  padding:clamp(26px,3.2vw,36px) 0;border-bottom:1px solid var(--rule);align-items:start;
 }
-.tool-table td{padding:17px 20px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:13.5px;line-height:1.7}
-.tool-table tr:last-child td{border-bottom:none}
-.tool-table .cat{font-family:var(--serif);font-size:16px;font-weight:600}
-.tool-table .stack{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft)}
-.tool-table .stack b{color:var(--ink);font-weight:500}
-.tool-table .use{color:var(--ink-soft);font-size:13px}
-@media(max-width:720px){
-  .tool-table,.tool-table tbody,.tool-table tr,.tool-table td{display:block;width:100%}
-  .tool-table colgroup,.tool-table th{display:none}
-  .tool-table tr{border-bottom:1px solid var(--rule)}
-  .tool-table td{border:none;padding:6px 18px}.tool-table td:first-child{padding-top:16px}.tool-table td:last-child{padding-bottom:16px}
-  .tool-table td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:.08em;margin-bottom:2px}
+.pub-ref{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.07em;margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.pub-ref .idx{color:var(--vermilion);font-weight:500}
+.pub-title{font-family:var(--serif);font-size:clamp(18px,2.15vw,22.5px);font-weight:600;line-height:1.52;margin-bottom:13px;text-wrap:balance}
+.pub-authors{font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.9;margin-bottom:7px}
+.pub-authors .me{color:var(--ink);font-weight:500;border-bottom:1px solid var(--vermilion);padding-bottom:1px}
+.pub-authors .note{display:block;font-size:10.5px;color:var(--ink-faint);margin-top:3px;letter-spacing:.02em}
+.pub-venue{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+.pub-venue b{font-style:normal;font-family:var(--sans);font-weight:500;color:var(--ink)}
+.pub-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+.pub-link{
+  font-family:var(--mono);font-size:11.5px;border:1px solid var(--rule-strong);padding:5px 11px;border-radius:2px;
+  transition:color .2s ease,border-color .2s ease;display:inline-flex;align-items:center;gap:6px;
+}
+.pub-link:hover{border-color:var(--vermilion);color:var(--vermilion)}
+.pub-side{text-align:right}
+.pub-badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:6px 10px;border-radius:2px;white-space:nowrap}
+.pub-badge.accepted{background:var(--vermilion);color:#fff}
+.pub-badge.preprint{border:1px solid var(--vermilion);color:var(--vermilion);background:rgba(193,59,36,.04)}
+.pub-side .yr{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:10px}
+@media(max-width:760px){
+  .pub-item{grid-template-columns:1fr;gap:0}
+  .pub-side{grid-row:1;display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:14px}
+  .pub-side .yr{margin-top:0}
+  .pub-main{grid-row:2}
 }
 
-/* ============================================================
-   §4 Current focus（全页唯一深色块，结论栏）
-   ============================================================ */
+/* ====================== §4 Projects ====================== */
+.proj-list{border-top:1px solid var(--ink)}
+.proj-item{
+  display:grid;grid-template-columns:64px 1fr auto;gap:clamp(16px,3vw,36px);
+  padding:clamp(24px,3vw,34px) 6px;border-bottom:1px solid var(--rule);align-items:start;
+}
+.proj-code{font-family:var(--mono);font-size:12px;color:var(--ink-faint);border:1px solid var(--rule-strong);border-radius:2px;padding:5px 0;text-align:center;margin-top:5px}
+.proj-main h3{font-family:var(--serif);font-size:clamp(18px,2.1vw,22px);font-weight:600;line-height:1.45;margin-bottom:8px}
+.proj-main h3 .en{font-style:italic;color:var(--ink-faint);font-weight:400;font-size:.74em;margin-left:8px}
+.proj-main p{font-size:14px;color:var(--ink-soft);line-height:1.85;max-width:46em}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.proj-tags span{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);border:1px solid var(--rule);padding:3px 9px;border-radius:2px;background:var(--paper-raised)}
+.proj-tags span.status{color:var(--vermilion);border-color:var(--vermilion);background:rgba(193,59,36,.05)}
+@media(max-width:720px){.proj-item{grid-template-columns:48px 1fr}.proj-item>.r-arrow{display:none}}
+
+/* ====================== §5 Honors ====================== */
+.honor-list{border-top:1px solid var(--ink)}
+.honor-item{display:grid;grid-template-columns:118px 1fr;gap:clamp(14px,2.6vw,30px);padding:clamp(22px,2.8vw,30px) 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.honor-lv{font-family:var(--mono);font-size:11.5px;color:var(--vermilion);letter-spacing:.05em;line-height:1.6}
+.honor-body h4{font-family:var(--serif);font-size:clamp(17px,1.9vw,20px);font-weight:600;line-height:1.5;margin-bottom:7px}
+.honor-body p{font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+.honor-year{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+@media(max-width:720px){.honor-item{grid-template-columns:88px 1fr}.honor-year{display:none}}
+
+/* ====================== §6 Focus ====================== */
 .focus{background:var(--ink-block);color:var(--on-block);border-top:none}
 .focus .sec-num{color:var(--vermilion)}
 .focus .sec-num::after{background:var(--vermilion)}
@@ -303,7 +294,7 @@ section{position:relative;z-index:1}
 .focus .sec-title-en{color:var(--on-block-soft)}
 .focus-lead{
   font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.6;font-weight:500;
-  color:var(--on-block);margin-bottom:34px;max-width:21em;
+  color:var(--on-block);margin-bottom:34px;max-width:22em;
 }
 .focus-lead em{font-style:italic;color:#e88672}
 .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink-block-soft)}
@@ -321,13 +312,11 @@ section{position:relative;z-index:1}
 .focus-status .pulse{width:7px;height:7px;border-radius:50%;background:#e88672;animation:pulse 2.4s ease-in-out infinite}
 @media(max-width:860px){.focus-grid{grid-template-columns:1fr}.f-cell{border-right:none!important;border-bottom:1px solid var(--ink-block-soft);padding:22px 0!important}.focus-grid .f-cell:last-child{border-bottom:none}}
 
-/* ============================================================
-   §5 Contact / Footer
-   ============================================================ */
+/* ====================== §7 Contact / Footer ====================== */
 .contact-grid{display:grid;grid-template-columns:1fr;gap:clamp(26px,3.4vw,40px)}
 .contact-h{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:600;line-height:1.35}
 .contact-h em{font-style:italic;color:var(--vermilion)}
-.contact-h p{font-size:14.5px;color:var(--ink-soft);font-family:var(--sans);font-weight:400;margin-top:16px;max-width:30em;line-height:1.85}
+.contact-h p{font-size:14.5px;color:var(--ink-soft);font-family:var(--sans);font-weight:400;margin-top:16px;max-width:32em;line-height:1.85}
 .contact-actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px 18px}
 .mail-link{
   font-family:var(--mono);font-size:clamp(18px,2.6vw,27px);font-weight:500;letter-spacing:-.01em;
@@ -338,13 +327,12 @@ section{position:relative;z-index:1}
 .mail-link:hover{background-size:100% 1.5px;color:var(--vermilion)}
 .mail-link svg{width:22px;height:22px;flex:none}
 .contact-row{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
 .footer{border-top:1px solid var(--rule);padding:30px 0 42px}
 @media(max-width:959px){.footer{padding-bottom:96px}}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
   font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.03em;line-height:1.9}
 .footer-inner .fl{display:flex;align-items:center;gap:9px}
-.footer-inner .fl .brand-mark{width:20px;height:20px;border-radius:5px;font-size:12px}
+.footer-inner .fl .brand-mark{width:20px;height:20px;border-radius:5px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--vermilion);color:#fff;font-family:var(--serif);font-style:italic;font-weight:600}
 
 /* 滚动揭示 */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
@@ -353,24 +341,25 @@ section{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<!-- ===================== 最新导航：桌面左侧竖栏 ===================== -->
+
+<!-- ============ 导航：桌面竖栏 ============ -->
 <nav class="rail" aria-label="章节导航">
   <a class="rail-item" href="#top"><span class="t">θ</span>主页</a>
   <a class="rail-item" href="#about"><span class="t">θ</span>关于</a>
   <a class="rail-item" href="#research"><span class="t">θ</span>方向</a>
-  <a class="rail-item" href="#skills"><span class="t">θ</span>能力</a>
+  <a class="rail-item" href="#publications"><span class="t">θ</span>论文</a>
   <a class="rail-item" href="#projects"><span class="t">θ</span>项目</a>
+  <a class="rail-item" href="#honors"><span class="t">θ</span>荣誉</a>
   <a class="rail-item" href="#now"><span class="t">θ</span>近况</a>
   <a class="rail-item" href="#contact"><span class="t">θ</span>联系</a>
 </nav>
-<!-- ===================== 最新导航：移动底部栏 ===================== -->
+<!-- ============ 导航：移动底栏 ============ -->
 <nav class="mnav" aria-label="章节导航">
   <a class="mnav-item" href="#top"><span class="t">θ</span>主页</a>
-  <a class="mnav-item" href="#about"><span class="t">θ</span>关于</a>
   <a class="mnav-item" href="#research"><span class="t">θ</span>方向</a>
-  <a class="mnav-item" href="#skills"><span class="t">θ</span>能力</a>
+  <a class="mnav-item" href="#publications"><span class="t">θ</span>论文</a>
   <a class="mnav-item" href="#projects"><span class="t">θ</span>项目</a>
-  <a class="mnav-item" href="#now"><span class="t">θ</span>近况</a>
+  <a class="mnav-item" href="#honors"><span class="t">θ</span>荣誉</a>
   <a class="mnav-item" href="#contact"><span class="t">θ</span>联系</a>
 </nav>
 
@@ -386,11 +375,21 @@ section{position:relative;z-index:1}
       </div>
       <h1>从观测数据中，<br>识别<span class="accent">可信的因果</span>。</h1>
       <p class="hero-sub-en">From observational data to credible causal evidence.</p>
-      <p class="hero-lede">我是<strong>范铭宇</strong>，北京工商大学金融工程专业 2028 届本科生，目前大三在读。主要聚焦数学建模在经济金融领域的实证研究，核心方向围绕<strong>计量经济学、因果识别与因果机器学习</strong>展开。</p>
+      <p class="hero-lede">我是<strong>范铭宇</strong>，北京工商大学金融工程专业 2028 届本科生。研究聚焦<strong>因果推断、因果机器学习与深度学习</strong>；已以<strong>共同第一作者</strong>在 MDPI《Economies》录用论文一篇，并在 Preprints.org 发布多智能体量化投资预印本一篇。</p>
+      <div class="hero-facts">
+        <div class="fact"><div class="n">02<small>篇</small></div><div class="l">论文与预印本</div></div>
+        <div class="fact"><div class="n">01<small>篇</small></div><div class="l">已录用 · Economies</div></div>
+        <div class="fact"><div class="n">01<small>篇</small></div><div class="l">预印本 · Preprints</div></div>
+        <div class="fact"><div class="n">02<small>项</small></div><div class="l">挑战杯市级奖</div></div>
+      </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="mailto:qpeqry@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>
           写信联系
+        </a>
+        <a class="btn btn-ghost" href="#publications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>
+          论文与预印本
         </a>
         <a class="btn btn-ghost" href="https://github.com/Achimifun" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
@@ -400,7 +399,7 @@ section{position:relative;z-index:1}
       <div class="hero-note"><span class="pulse"></span><span>OPEN TO RESEARCH COLLABORATION · 开放科研合作与学术交流</span></div>
     </div>
 
-    <!-- Figure 1：识别策略 DAG + DML 部分线性模型 -->
+    <!-- Figure 1：识别策略 -->
     <figure class="hero-figure">
       <div class="fig-bar"><span>FIGURE 1 — IDENTIFICATION STRATEGY</span><span class="tag">DAG</span></div>
       <div class="fig-svg">
@@ -413,35 +412,28 @@ section{position:relative;z-index:1}
               <path d="M0,0 L10,5 L0,10 z" fill="#c13b24"/>
             </marker>
           </defs>
-          <!-- 混淆变量 X → T / Y（灰色扇形，在下层） -->
           <path class="dag-edge ex" d="M100 176 C120 130,160 110,192 90" marker-end="url(#arrowGrey)"/>
           <path class="dag-edge ex" d="M220 176 L220 90" marker-end="url(#arrowGrey)"/>
           <path class="dag-edge ex" d="M248 176 C280 140,330 120,352 90" marker-end="url(#arrowGrey)"/>
           <path class="dag-edge ex" d="M340 176 C352 140,372 112,378 90" marker-end="url(#arrowGrey)"/>
-          <!-- Z → T 工具变量（虚线） -->
           <line class="dag-edge dashed" x1="98" y1="68" x2="182" y2="68" marker-end="url(#arrowGrey)"/>
-          <!-- T → Y 主因果路径（朱砂） -->
           <line class="dag-edge e3" x1="258" y1="68" x2="342" y2="68" stroke="#c13b24" stroke-width="2.2" marker-end="url(#arrowRed)"/>
           <text x="300" y="56" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="19" fill="#c13b24">θ</text>
-          <!-- 节点 Z -->
           <g class="dag-node n1">
             <rect x="26" y="48" width="72" height="40" rx="3" fill="#fbfbf8" stroke="#50585e" stroke-width="1.4" stroke-dasharray="4 3"/>
             <text x="62" y="74" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="19" fill="#50585e">Z</text>
             <text x="62" y="104" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#7c848a" letter-spacing=".05em">INSTRUMENT</text>
           </g>
-          <!-- 节点 T -->
           <g class="dag-node n2">
             <rect x="186" y="48" width="72" height="40" rx="3" fill="#1b1e20"/>
             <text x="222" y="74" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="19" fill="#f4f5f2">T</text>
             <text x="222" y="104" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#7c848a" letter-spacing=".05em">TREATMENT</text>
           </g>
-          <!-- 节点 Y -->
           <g class="dag-node n3">
             <rect x="344" y="48" width="72" height="40" rx="3" fill="#c13b24"/>
             <text x="380" y="74" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="19" fill="#fbfbf8">Y</text>
             <text x="380" y="104" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#7c848a" letter-spacing=".05em">OUTCOME</text>
           </g>
-          <!-- 混淆变量节点 -->
           <g class="dag-node nx">
             <rect x="70" y="176" width="60" height="34" rx="3" fill="#fbfbf8" stroke="#b9bbb2"/>
             <text x="100" y="198" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="16" fill="#50585e">X₁</text>
@@ -462,7 +454,7 @@ section{position:relative;z-index:1}
   </div>
 </header>
 
-<!-- ===================== 方法关键词条带 ===================== -->
+<!-- ===================== 方法条带 ===================== -->
 <div class="method-strip">
   <div class="wrap">
     <div class="method-cell"><div class="abbr">IV</div><div class="full">工具变量法</div></div>
@@ -488,8 +480,8 @@ section{position:relative;z-index:1}
           <figcaption class="cap"><span class="t">θ</span><span>FAN MINGYU · CLASS OF 2028</span></figcaption>
         </figure>
         <div class="about-body">
-          <p>北京工商大学金融工程专业 2028 届本科生，目前大三在读。主要聚焦数学建模在经济金融领域的实证研究，核心方向围绕<strong>计量经济学、因果识别与因果机器学习</strong>展开。</p>
-          <p>具备系统的理论基础与独立研究能力，能够独立完成从<strong>研究设计、数据处理、模型构建到学术写作</strong>的完整实证研究流程。</p>
+          <p>北京工商大学金融工程专业 2028 届本科生，目前大三在读。研究集中在<strong>计量经济学、因果识别与因果机器学习</strong>，以论文驱动的方式推进课题：从研究设计、数据处理、模型构建到学术写作，独立完成完整实证流程。</p>
+          <p>近期以<strong>共同第一作者</strong>完成数字经济与碳排放的省级面板实证研究，已被 MDPI《Economies》录用；并参与多智能体量化投资策略研究，成果以预印本形式发布于 Preprints.org。机器学习方向按「一个短板逼出下一个方法」的脉络推进，当前学到<strong>神经元与 CNN 卷积</strong>。</p>
         </div>
       </div>
       <div class="about-meta">
@@ -498,8 +490,8 @@ section{position:relative;z-index:1}
           <div class="v">北京工商大学<small>金融工程 · 本科 · 2028 届</small></div>
         </div>
         <div class="meta-cell">
-          <div class="k">Field · 方向</div>
-          <div class="v">计量经济与因果建模<small>因果识别 · 因果机器学习</small></div>
+          <div class="k">Research · 研究</div>
+          <div class="v">因果推断与因果机器学习<small>深度学习 · 多智能体量化</small></div>
         </div>
         <div class="meta-cell">
           <div class="k">Email · 邮箱</div>
@@ -520,39 +512,39 @@ section{position:relative;z-index:1}
     </div>
     <div class="reveal">
       <div class="r-list">
-        <a class="r-item" href="#contact">
+        <a class="r-item" href="#publications">
           <div class="r-code">R.1</div>
           <div class="r-main">
-            <h3>计量经济学与因果识别<span class="en">Econometrics &amp; Identification</span></h3>
+            <h3>因果推断与识别策略<span class="en">Causal Inference &amp; Identification</span></h3>
             <p>围绕内生性问题处理、政策效应评估与实证研究设计，为经济金融中的因果主张建立可信的识别基础与稳健性证据。</p>
-            <div class="r-tags"><span>内生性</span><span>政策效应评估</span><span>实证研究设计</span><span>稳健性检验</span></div>
+            <div class="r-tags"><span>内生性</span><span>政策效应评估</span><span>面板数据</span><span>稳健性检验</span></div>
           </div>
           <div class="r-arrow">↗</div>
         </a>
-        <a class="r-item" href="#contact">
+        <a class="r-item" href="#publications">
           <div class="r-code">R.2</div>
           <div class="r-main">
             <h3>因果机器学习<span class="en">Causal Machine Learning</span></h3>
             <p>以双重机器学习（DML）为核心，在高维混淆变量条件下完成稳健的因果效应估计、模型实现与结果验证。</p>
-            <div class="r-tags"><span>Double ML</span><span>高维混淆控制</span><span>因果效应估计</span><span>交叉拟合</span></div>
+            <div class="r-tags"><span>Double ML</span><span>高维混淆控制</span><span>交叉拟合</span><span>正交化估计</span></div>
           </div>
           <div class="r-arrow">↗</div>
         </a>
-        <a class="r-item" href="#contact">
+        <a class="r-item" href="#projects">
           <div class="r-code">R.3</div>
           <div class="r-main">
-            <h3>金融数学建模<span class="en">Mathematical Modeling in Finance</span></h3>
-            <p>面向经济金融场景的量化分析方法，关注模型从构建、求解到样本外验证的完整闭环。</p>
-            <div class="r-tags"><span>量化分析</span><span>模型构建与验证</span><span>数值计算</span></div>
+            <h3>深度学习与表征学习<span class="en">Deep Learning &amp; Representation</span></h3>
+            <p>从线性模型到神经网络的脉络式推进，理解「机器自己造特征」这一动机链条，当前进入卷积网络（CNN）阶段。</p>
+            <div class="r-tags"><span>神经网络</span><span>CNN 卷积</span><span>梯度下降</span><span>特征学习</span></div>
           </div>
           <div class="r-arrow">↗</div>
         </a>
-        <a class="r-item" href="#contact">
+        <a class="r-item" href="#publications">
           <div class="r-code">R.4</div>
           <div class="r-main">
-            <h3>机器学习与深度学习<span class="en">Machine &amp; Deep Learning</span></h3>
-            <p>按「一个短板逼出下一个方法」的认知顺序，从 OLS 到神经网络的脉络式学习，当前推进至神经元与 CNN 卷积。</p>
-            <div class="r-tags"><span>监督学习</span><span>神经网络</span><span>CNN 卷积</span><span>梯度下降</span></div>
+            <h3>多智能体与量化投资<span class="en">Multi-Agent &amp; Quantitative Investment</span></h3>
+            <p>研究门控式多智能体组合相对静态组合的显式条件，把「是否值得门控」转化为可计算的决策问题。</p>
+            <div class="r-tags"><span>多智能体</span><span>信号状态互补性</span><span>信息租金</span><span>组合权重</span></div>
           </div>
           <div class="r-arrow">↗</div>
         </a>
@@ -561,96 +553,86 @@ section{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- ===================== §3 核心能力 ===================== -->
-<section class="sec" id="skills">
+<!-- ===================== §3 论文与预印本 ===================== -->
+<section class="sec" id="publications">
   <div class="wrap sec-grid">
     <div class="sec-head reveal">
       <div class="sec-num">§ 3</div>
-      <h2 class="sec-title">核心能力</h2>
-      <div class="sec-title-en">CORE COMPETENCIES</div>
+      <h2 class="sec-title">论文与预印本</h2>
+      <div class="sec-title-en">PUBLICATIONS &amp; PREPRINTS</div>
     </div>
     <div class="reveal">
-      <div class="method-blocks">
-        <div class="m-block">
-          <div class="mk">M.1 — METHODS</div>
-          <h4>计量经济学</h4>
-          <p>系统掌握计量经济学理论与全流程实证方法，熟练运用工具变量法（IV）、双重差分（DID）、断点回归（RDD）、倾向得分匹配（PSM）等方案解决内生性问题，可完成规范的经济金融实证分析。</p>
+      <div class="pub-list">
+        <div class="pub-item">
+          <div class="pub-main">
+            <div class="pub-ref"><span class="idx">[1]</span><span>JOURNAL ARTICLE · 已录用</span></div>
+            <h3 class="pub-title">An Empirical Analysis of the Impact of the Digital Economy on Carbon Emissions: Evidence from China's Provincial Panel Data</h3>
+            <div class="pub-authors">Junfeng Wang; <span class="me">Mingyu Fan</span>; Yile Wang<span class="note">共同第一作者 · Co-first author</span></div>
+            <div class="pub-venue"><b>Economies</b> (MDPI) · ISSN 2227-7099 · Impact Factor 2.3 · CiteScore 5.2 · 录用 2026-11-30</div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://www.mdpi.com/journal/economies" target="_blank" rel="noopener">期刊 Economies ↗</a>
+            </div>
+          </div>
+          <div class="pub-side">
+            <span class="pub-badge accepted">ACCEPTED</span>
+            <span class="yr">2026 · Economics</span>
+          </div>
         </div>
-        <div class="m-block">
-          <div class="mk">M.2 — WRITING</div>
-          <h4>因果推断写作</h4>
-          <p>具备因果识别类学术论文的写作经验，熟悉实证研究的范式规范、论证逻辑与行文标准。</p>
+        <div class="pub-item">
+          <div class="pub-main">
+            <div class="pub-ref"><span class="idx">[2]</span><span>PREPRINT · 预印本</span></div>
+            <h3 class="pub-title">Multi-Agent Quantitative Investment Strategies</h3>
+            <div class="pub-authors">Yile Wang; <span class="me">Mingyu Fan</span><span class="note">共同第一作者 · Co-first author · 通讯作者 Corresponding</span></div>
+            <div class="pub-venue"><b>Preprints.org</b> · Preprints ID 202611.3057.v1 · 2026</div>
+            <div class="pub-links">
+              <a class="pub-link" href="https://doi.org/10.20944/preprints202611.3057.v1" target="_blank" rel="noopener">DOI: 10.20944/preprints202611.3057.v1 ↗</a>
+              <a class="pub-link" href="https://www.preprints.org/manuscript/202611.3057/v1" target="_blank" rel="noopener">全文页 ↗</a>
+            </div>
+          </div>
+          <div class="pub-side">
+            <span class="pub-badge preprint">PREPRINT</span>
+            <span class="yr">2026 · Preprints</span>
+          </div>
         </div>
-        <div class="m-block">
-          <div class="mk">M.3 — ML</div>
-          <h4>因果机器学习</h4>
-          <p>掌握双重机器学习（DML）方法，能够实现高维混淆变量控制下的因果效应估计，完成建模与结果验证。具备从 OLS 到神经网络的机器学习基础，学习中推进至 CNN 卷积。</p>
-        </div>
-      </div>
-      <div class="tool-table-wrap">
-        <table class="tool-table">
-          <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
-          <thead>
-            <tr><th>类别</th><th>工具与技术栈</th><th>主要用途</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="cat" data-label="类别">数据分析与建模</td>
-              <td class="stack" data-label="工具与技术栈"><b>Python</b> — Pandas · NumPy · Scikit-learn · Statsmodels · PyTorch</td>
-              <td class="use" data-label="主要用途">数据清洗、统计建模与 DML 实现</td>
-            </tr>
-            <tr>
-              <td class="cat" data-label="类别">计量分析</td>
-              <td class="stack" data-label="工具与技术栈"><b>Stata</b> · Python</td>
-              <td class="use" data-label="主要用途">回归估计、IV / DID / RDD / PSM 与稳健性检验</td>
-            </tr>
-            <tr>
-              <td class="cat" data-label="类别">数值计算</td>
-              <td class="stack" data-label="工具与技术栈"><b>Python</b></td>
-              <td class="use" data-label="主要用途">数学建模与数值求解</td>
-            </tr>
-            <tr>
-              <td class="cat" data-label="类别">学术写作与排版</td>
-              <td class="stack" data-label="工具与技术栈"><b>LaTeX</b> · Markdown</td>
-              <td class="use" data-label="主要用途">论文写作、学习笔记与复现文档</td>
-            </tr>
-            <tr>
-              <td class="cat" data-label="类别">版本控制</td>
-              <td class="stack" data-label="工具与技术栈"><b>Git</b></td>
-              <td class="use" data-label="主要用途">代码与实证项目的版本管理</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== §4 项目 ===================== -->
+<!-- ===================== §4 科研项目 ===================== -->
 <section class="sec" id="projects">
   <div class="wrap sec-grid">
     <div class="sec-head reveal">
       <div class="sec-num">§ 4</div>
-      <h2 class="sec-title">项目</h2>
-      <div class="sec-title-en">PROJECTS</div>
+      <h2 class="sec-title">科研项目</h2>
+      <div class="sec-title-en">RESEARCH PROJECTS</div>
     </div>
     <div class="reveal">
-      <div class="r-list">
-        <a class="r-item" href="https://github.com/Achimifun" target="_blank" rel="noopener">
-          <div class="r-code">P.1</div>
-          <div class="r-main">
-            <h3>因果机器学习复现<span class="en">Double ML Replication</span></h3>
-            <p>以双重机器学习（DML）为核心，复现高维混淆控制下的因果效应估计，覆盖交叉拟合、稳健性检验与结果验证的完整实证流程。</p>
-            <div class="r-tags"><span class="status">进行中</span><span>Double ML</span><span>交叉拟合</span><span>稳健性检验</span></div>
+      <div class="proj-list">
+        <a class="proj-item" href="https://www.preprints.org/manuscript/202611.3057/v1" target="_blank" rel="noopener">
+          <div class="proj-code">P.1</div>
+          <div class="proj-main">
+            <h3>多智能体量化投资策略<span class="en">Multi-Agent Quant Portfolio</span></h3>
+            <p>在 868 只 A 股、247 个月度、12 个滚动窗口的样本上检验门控组合的收益来源：年化超额 3.77%、夏普差 0.115，并给出收支平衡的单边成本阈值约 92 个基点。</p>
+            <div class="proj-tags"><span class="status">已发布预印本</span><span>信号状态互补性</span><span>信息租金</span><span>交易成本</span></div>
           </div>
           <div class="r-arrow">↗</div>
         </a>
-        <a class="r-item" href="https://github.com/Achimifun" target="_blank" rel="noopener">
-          <div class="r-code">P.2</div>
-          <div class="r-main">
+        <a class="proj-item" href="https://github.com/Achimifun" target="_blank" rel="noopener">
+          <div class="proj-code">P.2</div>
+          <div class="proj-main">
+            <h3>DML 因果效应复现框架<span class="en">Double ML Replication</span></h3>
+            <p>以双重机器学习为核心，复现高维混淆控制下的因果效应估计，覆盖交叉拟合、正交化与稳健性检验的完整流程。</p>
+            <div class="proj-tags"><span class="status">进行中</span><span>Double ML</span><span>交叉拟合</span><span>稳健性检验</span></div>
+          </div>
+          <div class="r-arrow">↗</div>
+        </a>
+        <a class="proj-item" href="https://github.com/Achimifun" target="_blank" rel="noopener">
+          <div class="proj-code">P.3</div>
+          <div class="proj-main">
             <h3>CNN 图像分类实验<span class="en">CNN Image Classification</span></h3>
             <p>从神经元到卷积的特征学习验证：以图像分类小实验为主线，搭建 CNN 并观察卷积核如何自动构造特征。</p>
-            <div class="r-tags"><span class="status">规划中</span><span>PyTorch</span><span>CNN</span><span>图像分类</span></div>
+            <div class="proj-tags"><span class="status">规划中</span><span>PyTorch</span><span>CNN</span><span>图像分类</span></div>
           </div>
           <div class="r-arrow">↗</div>
         </a>
@@ -659,49 +641,78 @@ section{position:relative;z-index:1}
   </div>
 </section>
 
-<!-- ===================== §5 近期焦点（深色结论栏） ===================== -->
-<section class="sec focus" id="now">
+<!-- ===================== §5 奖项与荣誉 ===================== -->
+<section class="sec" id="honors">
   <div class="wrap sec-grid">
     <div class="sec-head reveal">
       <div class="sec-num">§ 5</div>
+      <h2 class="sec-title">奖项与荣誉</h2>
+      <div class="sec-title-en">HONORS</div>
+    </div>
+    <div class="reveal">
+      <div class="honor-list">
+        <div class="honor-item">
+          <div class="honor-lv">挑战杯 · 市级<br>二等奖</div>
+          <div class="honor-body">
+            <h4>天坛文化遗产数字化建设探索</h4>
+            <p>「挑战杯」全国大学生系列科技学术竞赛 · 核心成员，负责策划案撰写与项目论证。</p>
+          </div>
+        </div>
+        <div class="honor-item">
+          <div class="honor-lv">挑战杯 · 市级<br>三等奖</div>
+          <div class="honor-body">
+            <h4>漕运新轨：大运河文旅公交</h4>
+            <p>「挑战杯」全国大学生系列科技学术竞赛 · 核心成员，负责可视化 PPT 设计与成果呈现。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== §6 近期焦点 ===================== -->
+<section class="sec focus" id="now">
+  <div class="wrap sec-grid">
+    <div class="sec-head reveal">
+      <div class="sec-num">§ 6</div>
       <h2 class="sec-title">近期焦点</h2>
       <div class="sec-title-en">CURRENT FOCUS</div>
     </div>
     <div class="reveal">
-      <p class="focus-lead">目前处于大三学年，正在深化<em>因果机器学习与金融量化建模</em>的交叉研究。</p>
+      <p class="focus-lead">大三学年，研究重心放在<em>因果机器学习与深度学习</em>的交叉，以及论文产出的持续推进。</p>
       <div class="focus-grid">
         <div class="f-cell">
           <div class="fk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg>
-            01 · PROJECTS
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>
+            01 · PAPERS
           </div>
-          <p>持续更新个人实证项目，覆盖从研究设计、数据处理到模型构建的完整流程。</p>
+          <p>推进已录用论文的校样与返修；筹备下一篇以因果识别为主线的实证选题。</p>
         </div>
         <div class="f-cell">
           <div class="fk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
-            02 · NOTES
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg>
+            02 · LEARNING
           </div>
-          <p>沉淀计量理论、因果识别与 DML 的学习笔记、推导与文献梳理。</p>
+          <p>机器学习按问题链条推进，已学到神经元与 CNN 卷积，下一步进入序列建模与注意力机制。</p>
         </div>
         <div class="f-cell">
           <div class="fk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/></svg>
             03 · CODE
           </div>
-          <p>公开可复现的模型实现与代码，让实证结果可被检验与复制。</p>
+          <p>公开可复现的模型实现与实证代码，让结论可被检验与复制。</p>
         </div>
       </div>
-      <div class="focus-status"><span class="pulse"></span><span>NOW — 2026 秋季学期 · 大三在读 · 机器学习推进至 CNN</span></div>
+      <div class="focus-status"><span class="pulse"></span><span>NOW — 2026 秋季学期 · 大三在读 · 《Economies》已录用 · 学习推进至 CNN</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== §6 联系 ===================== -->
+<!-- ===================== §7 联系 ===================== -->
 <section class="sec" id="contact">
   <div class="wrap sec-grid">
     <div class="sec-head reveal">
-      <div class="sec-num">§ 6</div>
+      <div class="sec-num">§ 7</div>
       <h2 class="sec-title">联系</h2>
       <div class="sec-title-en">CONNECT</div>
     </div>
@@ -709,7 +720,7 @@ section{position:relative;z-index:1}
       <div class="contact-grid">
         <div class="contact-h">
           有值得一起研究的问题，<br><em>欢迎写信。</em>
-          <p>开放科研合作与学术交流，尤其欢迎因果推断、双重机器学习与金融量化建模方向的讨论。</p>
+          <p>开放科研合作与学术交流，尤其欢迎因果推断、因果机器学习、深度学习与量化建模方向的讨论；论文全文与复现代码可来信索取。</p>
         </div>
         <div class="contact-actions">
           <a class="mail-link" href="mailto:qpeqry@gmail.com">
@@ -736,7 +747,7 @@ section{position:relative;z-index:1}
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="fl"><span class="brand-mark">θ</span><span>范铭宇 · FINANCE ENGINEERING, BTBU</span></div>
-    <div>© 2026 范铭宇 · qpeqry@gmail.com · LAST UPDATED 2026-10</div>
+    <div>© 2026 范铭宇 · qpeqry@gmail.com · LAST UPDATED 2026-11</div>
   </div>
 </footer>
 
@@ -745,7 +756,6 @@ section{position:relative;z-index:1}
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 滚动揭示：仅区块级一次，克制使用
   var items = document.querySelectorAll(".reveal");
   if(reduce || !("IntersectionObserver" in window)){
     items.forEach(function(el){ el.classList.add("in"); });
@@ -758,7 +768,6 @@ section{position:relative;z-index:1}
     items.forEach(function(el){ io.observe(el); });
   }
 
-  // 最新导航：滚动高亮（桌面竖栏 / 移动底栏）
   var map = {};
   document.querySelectorAll(".rail-item, .mnav-item").forEach(function(a){
     var id = a.getAttribute("href").slice(1);
@@ -783,7 +792,6 @@ section{position:relative;z-index:1}
     secs.forEach(function(s){ spy.observe(s); });
   }
 
-  // 点击“复制邮箱后联系”：写入剪贴板并给出即时反馈
   var copyBtn = document.querySelector(".contact-row .btn-ghost:last-child");
   if(copyBtn){
     copyBtn.addEventListener("click", function(ev){
